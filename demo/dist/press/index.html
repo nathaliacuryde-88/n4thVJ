@@ -23,7 +23,22 @@ figcaption{display:flex;justify-content:space-between;color:var(--dim);font-size
 h2{font-weight:300;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:44px 0 0}
 .sub{margin:4px 0 14px}
 .grid.wide figure img{height:auto;aspect-ratio:16/9}
-video{width:100%;max-height:70vh;background:#000;border-radius:6px;margin-top:12px}
+.vids{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.vids figure{flex:0 0 auto}
+.vids video{display:block;height:250px;aspect-ratio:9/16;object-fit:cover;}
+.vids figure.w video{aspect-ratio:16/9}
+@media (max-width:700px){.vids video{height:auto;width:calc(50vw - 22px)}.vids figure.w video{width:calc(100vw - 32px)}}
+.vids video{background:#000;border:1px solid rgba(255,255,255,.12);border-radius:6px}
+video.reel{width:100%;max-height:70vh;background:#000;border-radius:6px;margin-top:14px}
+.grid{margin-top:14px}
+figure a{cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center;z-index:10;touch-action:pan-y}
+#lb.on{display:flex}
+#lb img{max-width:100vw;max-height:calc(100vh - 90px);object-fit:contain;user-select:none}
+#lb button{position:absolute;background:rgba(0,0,0,.55);border-radius:50%;border:0;color:var(--fg);font:inherit;font-size:28px;cursor:pointer;width:64px;height:64px}
+#lb .prev{left:10px;top:50%;transform:translateY(-50%)}#lb .next{right:10px;top:50%;transform:translateY(-50%)}
+#lb .close{right:6px;top:6px;font-size:24px}
+#lb .cap{position:absolute;left:16px;right:16px;bottom:18px;display:flex;justify-content:space-between;color:var(--dim);font-size:11px;letter-spacing:.1em}
 footer{padding:40px 16px 60px;color:var(--dim)}
 </style>
 </head>
@@ -40,36 +55,59 @@ footer{padding:40px 16px 60px;color:var(--dim)}
     <a href="N4TH_press_photos.zip" download>↓ All photos (zip)</a>
     <a href="N4TH_live_reel.mp4" download>↓ Live reel, 1:30 (mp4)</a>
   </div>
-  <h2>Performance</h2>
-  <p class="sub">Live at Nische, Kultur Bunker, Stuttgart, November 2026.</p>
-  <div class="grid">
-    <figure><a href="N4TH_live_01_crowd.jpg"><img src="N4TH_live_01_crowd.jpg" alt="<N4TH> 01 Crowd, live" loading="lazy"></a><figcaption><span>01 Crowd, live</span></figcaption></figure>
-    <figure><a href="N4TH_live_02_sphere.jpg"><img src="N4TH_live_02_sphere.jpg" alt="<N4TH> 02 Sphere, live" loading="lazy"></a><figcaption><span>02 Sphere, live</span></figcaption></figure>
-    <figure><a href="N4TH_live_03_line.jpg"><img src="N4TH_live_03_line.jpg" alt="<N4TH> 03 Line, live" loading="lazy"></a><figcaption><span>03 Line, live</span></figcaption></figure>
-    <figure><a href="N4TH_live_04_planet.jpg"><img src="N4TH_live_04_planet.jpg" alt="<N4TH> 04 Planet, live" loading="lazy"></a><figcaption><span>04 Planet, live</span></figcaption></figure>
-    <figure><a href="N4TH_live_05_line-performer.jpg"><img src="N4TH_live_05_line-performer.jpg" alt="<N4TH> 05 Played by hand" loading="lazy"></a><figcaption><span>05 Played by hand</span></figcaption></figure>
-    <figure><a href="N4TH_live_06_dots.jpg"><img src="N4TH_live_06_dots.jpg" alt="<N4TH> 06 Dots, live" loading="lazy"></a><figcaption><span>06 Dots, live</span></figcaption></figure>
-    <figure><a href="N4TH_live_07_room.jpg"><img src="N4TH_live_07_room.jpg" alt="<N4TH> 07 The room" loading="lazy"></a><figcaption><span>07 The room</span></figcaption></figure>
+  <h2>Performance · Videos</h2>
+  <p class="sub">Takes from the night, in the order of the set. Live at Nische, Kultur Bunker, Stuttgart, November 2026.</p>
+  <div class="vids">
+    <figure class="w"><video src="/media/w3.mp4" poster="/media/w3.jpg" controls playsinline preload="none"></video><figcaption><span>01 Dust</span></figcaption></figure>
+    <figure><video src="/media/t3.mp4" poster="/media/t3.jpg" controls playsinline preload="none"></video><figcaption><span>02 Sphere</span></figcaption></figure>
+    <figure class="w"><video src="/media/w2.mp4" poster="/media/w2.jpg" controls playsinline preload="none"></video><figcaption><span>03 Line</span></figcaption></figure>
+    <figure class="w"><video src="/media/w1.mp4" poster="/media/w1.jpg" controls playsinline preload="none"></video><figcaption><span>04 Crowd</span></figcaption></figure>
+    <figure><video src="/media/w5.mp4" poster="/media/w5.jpg" controls playsinline preload="none"></video><figcaption><span>05 Bloom</span></figcaption></figure>
+    <figure><video src="/media/t2.mp4" poster="/media/t2.jpg" controls playsinline preload="none"></video><figcaption><span>06 Machine</span></figcaption></figure>
+    <figure><video src="/media/t1.mp4" poster="/media/t1.jpg" controls playsinline preload="none"></video><figcaption><span>07 Standby</span></figcaption></figure>
   </div>
-  <video src="N4TH_live_reel.mp4" controls playsinline preload="metadata" poster="N4TH_live_01_crowd.jpg"></video>
+  <h2>Live reel</h2>
+  <video class="reel" src="N4TH_live_reel.mp4" controls playsinline preload="metadata" poster="N4TH_live_01_crowd.jpg"></video>
+  <h2>Performance · Photos</h2>
+  <div class="grid">
+    <figure><a href="N4TH_live_01_crowd.jpg" data-g="perf" data-cap="01 Crowd, live"><img src="N4TH_live_01_crowd.jpg" alt="&lt;N4TH&gt; 01 Crowd, live" loading="lazy"></a><figcaption><span>01 Crowd, live</span></figcaption></figure>
+    <figure><a href="N4TH_live_02_sphere.jpg" data-g="perf" data-cap="02 Sphere, live"><img src="N4TH_live_02_sphere.jpg" alt="&lt;N4TH&gt; 02 Sphere, live" loading="lazy"></a><figcaption><span>02 Sphere, live</span></figcaption></figure>
+    <figure><a href="N4TH_live_03_line.jpg" data-g="perf" data-cap="03 Line, live"><img src="N4TH_live_03_line.jpg" alt="&lt;N4TH&gt; 03 Line, live" loading="lazy"></a><figcaption><span>03 Line, live</span></figcaption></figure>
+    <figure><a href="N4TH_live_04_planet.jpg" data-g="perf" data-cap="04 Planet, live"><img src="N4TH_live_04_planet.jpg" alt="&lt;N4TH&gt; 04 Planet, live" loading="lazy"></a><figcaption><span>04 Planet, live</span></figcaption></figure>
+    <figure><a href="N4TH_live_05_line-performer.jpg" data-g="perf" data-cap="05 Played by hand"><img src="N4TH_live_05_line-performer.jpg" alt="&lt;N4TH&gt; 05 Played by hand" loading="lazy"></a><figcaption><span>05 Played by hand</span></figcaption></figure>
+    <figure><a href="N4TH_live_06_dots.jpg" data-g="perf" data-cap="06 Dots, live"><img src="N4TH_live_06_dots.jpg" alt="&lt;N4TH&gt; 06 Dots, live" loading="lazy"></a><figcaption><span>06 Dots, live</span></figcaption></figure>
+    <figure><a href="N4TH_live_07_room.jpg" data-g="perf" data-cap="07 The room"><img src="N4TH_live_07_room.jpg" alt="&lt;N4TH&gt; 07 The room" loading="lazy"></a><figcaption><span>07 The room</span></figcaption></figure>
+  </div>
   <h2>Tool / Visuals</h2>
   <p class="sub">The instrument in the browser, and visuals from its library, generated in real time.</p>
   <div class="grid wide">
-    <figure><a href="N4TH_tool_instrument.jpg"><img src="N4TH_tool_instrument.jpg" alt="<N4TH> The instrument" loading="lazy"></a><figcaption><span>The instrument</span></figcaption></figure>
-    <figure><a href="N4TH_tool_library.jpg"><img src="N4TH_tool_library.jpg" alt="<N4TH> The library" loading="lazy"></a><figcaption><span>The library</span></figcaption></figure>
-    <figure><a href="N4TH_visual_01.jpg"><img src="N4TH_visual_01.jpg" alt="<N4TH> Visual 01" loading="lazy"></a><figcaption><span>Visual 01</span></figcaption></figure>
-    <figure><a href="N4TH_visual_02.jpg"><img src="N4TH_visual_02.jpg" alt="<N4TH> Visual 02" loading="lazy"></a><figcaption><span>Visual 02</span></figcaption></figure>
-    <figure><a href="N4TH_visual_03.jpg"><img src="N4TH_visual_03.jpg" alt="<N4TH> Visual 03" loading="lazy"></a><figcaption><span>Visual 03</span></figcaption></figure>
-    <figure><a href="N4TH_visual_04.jpg"><img src="N4TH_visual_04.jpg" alt="<N4TH> Visual 04" loading="lazy"></a><figcaption><span>Visual 04</span></figcaption></figure>
-    <figure><a href="N4TH_visual_05.jpg"><img src="N4TH_visual_05.jpg" alt="<N4TH> Visual 05" loading="lazy"></a><figcaption><span>Visual 05</span></figcaption></figure>
-    <figure><a href="N4TH_visual_06.jpg"><img src="N4TH_visual_06.jpg" alt="<N4TH> Visual 06" loading="lazy"></a><figcaption><span>Visual 06</span></figcaption></figure>
-    <figure><a href="N4TH_visual_07.jpg"><img src="N4TH_visual_07.jpg" alt="<N4TH> Visual 07" loading="lazy"></a><figcaption><span>Visual 07</span></figcaption></figure>
-    <figure><a href="N4TH_visual_08.jpg"><img src="N4TH_visual_08.jpg" alt="<N4TH> Visual 08" loading="lazy"></a><figcaption><span>Visual 08</span></figcaption></figure>
-    <figure><a href="N4TH_visual_09.jpg"><img src="N4TH_visual_09.jpg" alt="<N4TH> Visual 09" loading="lazy"></a><figcaption><span>Visual 09</span></figcaption></figure>
-    <figure><a href="N4TH_visual_10.jpg"><img src="N4TH_visual_10.jpg" alt="<N4TH> Visual 10" loading="lazy"></a><figcaption><span>Visual 10</span></figcaption></figure>
-    <figure><a href="N4TH_visual_11.jpg"><img src="N4TH_visual_11.jpg" alt="<N4TH> Visual 11" loading="lazy"></a><figcaption><span>Visual 11</span></figcaption></figure>
+    <figure><a href="N4TH_tool_instrument.jpg" data-g="tool" data-cap="The instrument"><img src="N4TH_tool_instrument.jpg" alt="&lt;N4TH&gt; The instrument" loading="lazy"></a><figcaption><span>The instrument</span></figcaption></figure>
+    <figure><a href="N4TH_tool_library.jpg" data-g="tool" data-cap="The library"><img src="N4TH_tool_library.jpg" alt="&lt;N4TH&gt; The library" loading="lazy"></a><figcaption><span>The library</span></figcaption></figure>
+    <figure><a href="N4TH_visual_01.jpg" data-g="tool" data-cap="Visual 01"><img src="N4TH_visual_01.jpg" alt="&lt;N4TH&gt; Visual 01" loading="lazy"></a><figcaption><span>Visual 01</span></figcaption></figure>
+    <figure><a href="N4TH_visual_02.jpg" data-g="tool" data-cap="Visual 02"><img src="N4TH_visual_02.jpg" alt="&lt;N4TH&gt; Visual 02" loading="lazy"></a><figcaption><span>Visual 02</span></figcaption></figure>
+    <figure><a href="N4TH_visual_03.jpg" data-g="tool" data-cap="Visual 03"><img src="N4TH_visual_03.jpg" alt="&lt;N4TH&gt; Visual 03" loading="lazy"></a><figcaption><span>Visual 03</span></figcaption></figure>
+    <figure><a href="N4TH_visual_04.jpg" data-g="tool" data-cap="Visual 04"><img src="N4TH_visual_04.jpg" alt="&lt;N4TH&gt; Visual 04" loading="lazy"></a><figcaption><span>Visual 04</span></figcaption></figure>
+    <figure><a href="N4TH_visual_05.jpg" data-g="tool" data-cap="Visual 05"><img src="N4TH_visual_05.jpg" alt="&lt;N4TH&gt; Visual 05" loading="lazy"></a><figcaption><span>Visual 05</span></figcaption></figure>
+    <figure><a href="N4TH_visual_06.jpg" data-g="tool" data-cap="Visual 06"><img src="N4TH_visual_06.jpg" alt="&lt;N4TH&gt; Visual 06" loading="lazy"></a><figcaption><span>Visual 06</span></figcaption></figure>
+    <figure><a href="N4TH_visual_07.jpg" data-g="tool" data-cap="Visual 07"><img src="N4TH_visual_07.jpg" alt="&lt;N4TH&gt; Visual 07" loading="lazy"></a><figcaption><span>Visual 07</span></figcaption></figure>
+    <figure><a href="N4TH_visual_08.jpg" data-g="tool" data-cap="Visual 08"><img src="N4TH_visual_08.jpg" alt="&lt;N4TH&gt; Visual 08" loading="lazy"></a><figcaption><span>Visual 08</span></figcaption></figure>
+    <figure><a href="N4TH_visual_09.jpg" data-g="tool" data-cap="Visual 09"><img src="N4TH_visual_09.jpg" alt="&lt;N4TH&gt; Visual 09" loading="lazy"></a><figcaption><span>Visual 09</span></figcaption></figure>
+    <figure><a href="N4TH_visual_10.jpg" data-g="tool" data-cap="Visual 10"><img src="N4TH_visual_10.jpg" alt="&lt;N4TH&gt; Visual 10" loading="lazy"></a><figcaption><span>Visual 10</span></figcaption></figure>
+    <figure><a href="N4TH_visual_11.jpg" data-g="tool" data-cap="Visual 11"><img src="N4TH_visual_11.jpg" alt="&lt;N4TH&gt; Visual 11" loading="lazy"></a><figcaption><span>Visual 11</span></figcaption></figure>
   </div>
 </main>
 <footer>cury.nathalia@gmail.com · <a href="https://instagram.com/nathcury">@nathcury</a></footer>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Gallery"><img alt=""><button class="prev" aria-label="Previous">←</button><button class="next" aria-label="Next">→</button><button class="close" aria-label="Close">×</button><div class="cap"><span class="t"></span><span class="n"></span></div></div>
+<script>
+(()=>{const lb=document.getElementById('lb'),img=lb.querySelector('img'),t=lb.querySelector('.t'),n=lb.querySelector('.n');let list=[],i=0;
+const show=()=>{const a=list[i];img.src=a.getAttribute('href');t.textContent=a.dataset.cap;n.textContent=(i+1)+' / '+list.length};
+const go=d=>{i=(i+d+list.length)%list.length;show()};const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+document.querySelectorAll('a[data-g]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();list=[...document.querySelectorAll('a[data-g="'+a.dataset.g+'"]')];i=list.indexOf(a);show();lb.classList.add('on');document.body.style.overflow='hidden'}));
+lb.querySelector('.prev').onclick=()=>go(-1);lb.querySelector('.next').onclick=()=>go(1);lb.querySelector('.close').onclick=close;
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')close()});
+let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null});
+})();
+</script>
 </body>
 </html>
